@@ -365,6 +365,18 @@
     <script>
         // DADOS DO PROJETO
         const projectsData = [
+            // 0. Macapá Turismo (1 col - Video)
+            {
+                id: 11,
+                title: "Macapá Turismo",
+                category: "Vídeo Promocional & Motion",
+                image: "https://i.vimeocdn.com/video/2130100319-4766d0c58fa678a27b2281b109419256c14340b0f833e70ba2edc64a835e1933-d_960",
+                videoUrl: "https://player.vimeo.com/video/1170819954",
+                description: "Vídeo promocional de turismo de Macapá, capital do Amapá, produzido para a Prefeitura de Macapá durante minha atuação na M2 Comunicação. Edição e color grading no DaVinci Resolve, com motion graphics e identidade visual animada no After Effects para valorizar a cultura, as cores e os pontos turísticos da cidade.",
+                date: "Mar 2026",
+                tech: ["DaVinci Resolve", "After Effects"],
+                colSpan: ""
+            },
             // 1. Nutriama (1 col)
             {
                 id: 5,
@@ -509,7 +521,7 @@
 
             card.innerHTML = `
                 <div class="w-full ${aspectClass} ${bgClass} relative">
-                    <img src="./assets/${project.image}" alt="${project.title} — ${project.category} por Savio Castelo" loading="lazy" decoding="async" class="project-img w-full h-full ${imgClass}">
+                    <img src="${project.image.startsWith('http') ? project.image : './assets/' + project.image}" alt="${project.title} — ${project.category} por Savio Castelo" loading="lazy" decoding="async" class="project-img w-full h-full ${imgClass}">
                     
                     ${project.videoUrl ? '<div class="absolute top-4 right-4 z-20 bg-black/60 backdrop-blur-md p-3 rounded-full border border-white/10 shadow-lg group-hover:scale-110 transition-transform"><i class="ph-fill ph-play text-white text-lg"></i></div>' : ''}
                     ${project.liveUrl ? '<div class="absolute top-4 right-4 z-20 bg-white text-black p-3 rounded-full shadow-lg group-hover:scale-110 transition-transform"><i class="ph-bold ph-arrow-up-right text-lg"></i></div>' : ''}
@@ -571,7 +583,7 @@
             } else {
                 mVideo.src = "";
                 mVideo.classList.add('hidden');
-                mImg.src = `./assets/${project.image}`;
+                mImg.src = project.image.startsWith('http') ? project.image : `./assets/${project.image}`;
                 mImg.classList.remove('hidden');
             }
 
